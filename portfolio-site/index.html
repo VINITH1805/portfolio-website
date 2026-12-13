@@ -173,13 +173,12 @@
             aria-label="Close project">×</button>
         <div class="kind">Enterprise · Insurance</div>
         <h2 id="title-lloyds">Lloyd’s Rater</h2>
-        <p>The team was moving an existing business application to Angular and .NET. My work covered the user interface
-            and the services it relied on.</p>
+        <p>As the sole developer on the rebuild, I took the application from the underwriting screens to the database. Before writing the replacement, I worked with a senior colleague to trace how a quote moved from a Bubble screen through Azure Logic Apps and into Airtable and PostgreSQL. That gave me a working reference for the calculations and for what an underwriter needed to see at each step.</p>
         <h3>My contribution</h3>
         <ul>
-            <li>Built responsive screens with Angular Material and reactive forms.</li>
-            <li>Implemented modular REST APIs and integrated third-party services.</li>
-            <li>Added structured logging and error handling to help trace API issues.</li>
+            <li>Built a single-page Angular workflow where an underwriter could review a property, work through its valuation and pricing, and download the finished quote without re-entering earlier details.</li>
+            <li>Wrote C# services to process third-party data about the building and its exposure to natural hazards. The services applied the quoting rules and saved the values needed for the quote in Azure SQL.</li>
+            <li>Kept each step tied to the same quote so an underwriter could reopen a saved record, revise the details and continue from there.</li>
         </ul>
         <div class="tags"><span>Angular</span><span>.NET Core</span><span>Azure SQL</span></div>
     </dialog>
@@ -187,12 +186,12 @@
             aria-label="Close project">×</button>
         <div class="kind">Enterprise · Banking</div>
         <h2 id="title-pnc">PNC Banking</h2>
-        <p>My role focused on backend changes, from implementing endpoints to verifying their behavior before delivery.
-        </p>
+        <p>The Documents module was part of PNC’s microservices architecture. Working on releases first gave me a practical understanding of how a change went from a developer’s commit to a running service.</p>
         <h3>My contribution</h3>
         <ul>
-            <li>Developed .NET Core APIs and used Entity Framework for data access.</li>
-            <li>Worked on unit tests and supported the team’s CI/CD process.</li>
+            <li>Managed deployments with guidance from a DevOps engineer. I worked with code in Bitbucket and versioned build artifacts in JFrog to deploy the intended release to OpenShift.</li>
+            <li>Implemented an API that gathered the data needed for document extraction and scheduled the work for processing. This was part of our team’s migration of the existing .NET services.</li>
+            <li>Wrote unit tests for API changes and reviewed SonarQube findings against the team’s quality checks before release.</li>
         </ul>
         <div class="tags"><span>C#</span><span>ASP.NET Core</span><span>EF Core</span></div>
     </dialog>
