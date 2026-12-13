@@ -1215,7 +1215,7 @@ html[data-theme=dark] {
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px
 }
 
@@ -1605,3 +1605,24 @@ dialog,
     font-size: 14px
   }
 }
+/* Contact icons inherit the active theme. */
+.contact .contact-links {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+.contact-links a {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+}
+.contact-links a:hover, .contact-links a:focus-visible {
+  color: var(--green);
+  border-color: currentColor;
+}
+#docusense { border-top-color: #9493ab; }
