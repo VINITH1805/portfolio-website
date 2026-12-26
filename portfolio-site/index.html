@@ -108,9 +108,9 @@
                     </article>
                     <article class="case" id="devvault">
                         <div class="kind">Personal · Developer tools</div>
-                        <h3>devVault</h3>
-                        <p>I built devVault to turn Git changes into release notes and a record of developer work.</p>
-                        <div class="tags"><span>Angular</span><span>Gemini AI</span><span>PostgreSQL</span></div><button
+                        <h3>DevVault</h3>
+                        <p>I built DevVault to help developers turn Git diffs into AI-generated release notes and maintain a searchable history of their professional contributions.</p>
+                        <div class="tags"><span>Angular</span><span>ASP.NET Core</span><span>Gemini AI</span><span>PostgreSQL</span></div><button
                             data-case="devvault" aria-label="Explore devVault" aria-haspopup="dialog">Explore the
                             project <span aria-hidden="true">→</span></button>
                     </article>
@@ -199,16 +199,17 @@
     <dialog class="case-dialog" id="case-devvault" aria-labelledby="title-devvault"><button class="close-case"
             aria-label="Close project">×</button>
         <div class="kind">Personal · Developer tools</div>
-        <h2 id="title-devvault">devVault</h2>
-        <p>A Git diff captures what changed. I wanted a way to turn those changes into release notes and keep a history
-            I could use for interview preparation.</p>
-        <h3>My contribution</h3>
+        <h2 id="title-devvault">DevVault</h2>
+        <p>As developers, we spend hours building features and fixing bugs, yet recalling our contributions months later often means digging through commits and pull requests. I built DevVault to simplify release documentation and help developers keep track of their work over time.</p>
+        <h3>How I built it</h3>
         <ul>
-            <li>Built the Angular frontend and deployed a Dockerized .NET API on Render.</li>
-            <li>Integrated Gemini to draft release notes and suggest semantic versions.</li>
-            <li>Used Neon PostgreSQL for storage and GitHub OAuth with JWT sessions.</li>
+            <li>Built a responsive Angular workspace backed by an ASP.NET Core REST API, with GitHub integration for importing code changes directly from repositories.</li>
+            <li>Integrated Google Gemini to generate release notes, executive summaries, social media drafts and semantic version suggestions from Git diffs.</li>
+            <li>Implemented GitHub and Google OAuth authentication, JWT-based authorization, refresh token rotation and multi-device session management.</li>
+            <li>Designed project-based release management using Entity Framework Core and Neon PostgreSQL, with searchable history, tags, filters and Markdown changelog exports.</li>
+            <li>Refactored the frontend and backend architecture, added automated tests and deployed the Angular application on Netlify and the Dockerized .NET API on Render.</li>
         </ul>
-        <div class="tags"><span>Angular</span><span>Gemini AI</span><span>PostgreSQL</span></div><a class="project-link"
+        <div class="tags"><span>Angular</span><span>ASP.NET Core</span><span>Gemini AI</span><span>PostgreSQL</span><span>Docker</span></div><a class="project-link"
             href="https://thedevvault.netlify.app/">Open devVault ↗</a>
     </dialog>
     <dialog class="case-dialog" id="case-docusense" aria-labelledby="title-docusense">
