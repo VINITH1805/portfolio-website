@@ -1,7 +1,9 @@
-const stack = [['C# & .NET', 'Modular REST APIs for insurance quote workflows, Entity Framework APIs for banking, and a containerized backend for my own developer tool.', 'lloyds', 'See the insurance project'], ['Angular', 'Responsive screens, Angular Material components, multi-step forms, and data binding. Used in enterprise onboarding, insurance workflows, and devVault.', 'lloyds', 'See Lloyd’s Rater'], ['SQL & EF Core', 'Entity Framework data access for business applications, SQL in insurance workflows, and Neon PostgreSQL for storing developer work in devVault.', 'devvault', 'See devVault'], ['API integrations', 'Centralized service layers for third-party vendor APIs in the insurance application. GitHub OAuth and Gemini integration in my personal project.', 'lloyds', 'See Lloyd’s Rater'], ['Testing & delivery', 'Unit tests with xUnit/NUnit, structured logging, and error handling. Supported delivery with Bitbucket, Jenkins, and Red Hat OpenShift.', 'pnc', 'See the banking work'], ['AI in devVault', 'Integrated Gemini AI to turn raw Git diffs into release notes, semantic version suggestions, and professional content.', 'devvault', 'Explore the personal project']];
-document.querySelectorAll('[data-stack]').forEach(b => b.addEventListener('click', () => { const s = stack[Number(b.dataset.stack)]; document.querySelectorAll('[data-stack]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); document.getElementById('stack-title').textContent = s[0]; document.getElementById('stack-text').textContent = s[1]; const l = document.getElementById('stack-link'); l.href = '#' + s[2]; l.textContent = s[3]; }));
-const navlinks = [...document.querySelectorAll('nav a')]; const observer = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) navlinks.forEach(a => a.classList.toggle('active', a.hash === '#' + e.target.id)); }); }, { rootMargin: '-10% 0px -65% 0px' }); document.querySelectorAll('section[id]').forEach(s => observer.observe(s));
-
+const stack = [['C# & .NET', 'Modular REST APIs for insurance quote workflows, Entity Framework APIs for banking, and a containerized backend for my own developer tool.', 'lloyds', 'See the insurance project'],
+  ['Angular', 'Responsive screens, Angular Material components, multi-step forms, and data binding. Used in enterprise onboarding, insurance workflows, and DevVault.', 'lloyds', 'See Lloyd’s Rater'],
+  ['SQL & EF Core', 'Entity Framework data access for business applications, SQL in insurance workflows, and Neon PostgreSQL for storing developer work in DevVault.', 'devvault', 'See DevVault'],
+  ['API integrations', 'Centralized service layers for third-party vendor APIs in the insurance application. GitHub OAuth and Gemini integration in my personal project.', 'lloyds', 'See Lloyd’s Rater'],
+  ['Testing & delivery', 'Unit tests with xUnit/NUnit, structured logging, and error handling. Supported delivery with Bitbucket, Jenkins, and Red Hat OpenShift.', 'pnc', 'See the banking work'],
+  ['AI in DevVault', 'Integrated Gemini AI to turn raw Git diffs into release notes, semantic version suggestions, and professional content.', 'devvault', 'Explore the personal project']];
 const menu = document.querySelector('#menu');
 const panel = document.querySelector('#navigation-panel');
 function setMenu(open) {
@@ -39,13 +41,84 @@ themeButton.addEventListener('click', () => {
   setTheme(document.documentElement.dataset.theme !== 'dark');
   try { localStorage.setItem('vinith-theme', document.documentElement.dataset.theme); } catch { }
 });
-document.querySelectorAll('[data-case]').forEach(button => {
-  button.addEventListener('click', () => document.getElementById('case-' + button.dataset.case).showModal());
-});
-document.querySelectorAll('.case-dialog').forEach(panel => {
-  panel.querySelector('.close-case').addEventListener('click', () => panel.close());
-  panel.addEventListener('click', event => {
-    const box = panel.getBoundingClientRect();
-    if (event.target === panel && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)) panel.close();
+
+const $ = selector => document.querySelector(selector);
+const all = selector => [...document.querySelectorAll(selector)];
+const sections = all('main section');
+const links = all('nav a');
+const progress = $('.progress');
+function scrollState() {
+  const length = document.documentElement.scrollHeight - innerHeight;
+  progress.style.transform = 'scaleX(' + Math.min(1, scrollY / Math.max(1, length)) + ')';
+  const atEnd = scrollY >= length - 2;
+  const current = atEnd ? sections.at(-1) :
+    sections.filter(s => s.getBoundingClientRect().top <= innerHeight * .33).at(-1) || sections[0];
+  links.forEach(a => {
+    if (a.hash === '#' + current.id) a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  });
+}
+new ResizeObserver(scrollState).observe(document.body);
+addEventListener('scroll', scrollState, {passive:true});
+scrollState();
+
+const technologies = all('[data-stack]');
+technologies.forEach((button, index) => {
+  button.addEventListener('click', () => {
+    const [title, description, id, label] = stack[index];
+    technologies.forEach(t => t.setAttribute('aria-pressed', String(t === button)));
+    $('#stack-title').textContent = title;
+    $('#stack-text').textContent = description;
+    $('#stack-link').href = '#' + id;
+    $('#stack-link').textContent = label;
   });
 });
+
+const projects = all('.case');
+const filters = all('[data-filter]');
+filters.forEach(b => b.onclick = () => {
+  filters.forEach(t => t.setAttribute('aria-pressed', t === b));
+  projects.forEach(c => c.hidden = b.dataset.filter !== 'all' && c.dataset.group !== b.dataset.filter);
+});
+
+function openCase(id, ids) {
+  const dialog = $('#case-' + id);
+  const index = ids.indexOf(id);
+  dialog.querySelector('.browse span').textContent = (index+1) + ' / ' + ids.length;
+  dialog.querySelectorAll('[data-move]').forEach(b => b.onclick = () => {
+    const next = (index + Number(b.dataset.move) + ids.length) % ids.length;
+    dialog.close();
+    openCase(ids[next],ids);
+  });
+  dialog.showModal();
+  dialog.scrollTop = 0;
+}
+all('[data-case]').forEach(b => b.onclick = () =>
+  openCase(b.dataset.case, projects.filter(c => !c.hidden).map(c => c.id)));
+// Reveal the linked project before the browser follows its anchor.
+$('#stack-link').addEventListener('click', event => {
+  const target = $(event.currentTarget.hash);
+  if (target.hidden) $('[data-filter="all"]').click();
+});
+all('.case-dialog').forEach(d => {
+  d.querySelector('.close-case').onclick = () => d.close();
+  d.onclick = e => {
+    const r = d.getBoundingClientRect();
+    if (e.target === d && (e.clientX < r.left || e.clientX > r.right ||
+        e.clientY < r.top || e.clientY > r.bottom)) d.close();
+  };
+});
+
+const copy = $('#copy');
+let resetCopy;
+copy.onclick = async () => {
+  const email = $('a[href^="mailto:"]').href.slice(7);
+  try {
+    await navigator.clipboard.writeText(email);
+    copy.textContent = 'Email copied';
+    clearTimeout(resetCopy);
+    resetCopy = setTimeout(() => copy.textContent = 'Copy email',2400);
+  } catch {
+    window.prompt('Copy my email address',email);
+  }
+};
