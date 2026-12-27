@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="utf-8">
+
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description"
         content="Vinith S — Full Stack Developer working with Angular, .NET and SQL. Selected work in insurance, banking and developer tools.">
@@ -18,8 +19,7 @@
             <button id="menu" aria-controls="navigation-panel" aria-expanded="false"
                 aria-label="Open navigation"><span></span></button>
             <div id="navigation-panel">
-                <nav aria-label="Main navigation"><a href="#home">Home</a><a href="#work">Work</a><a
-                        href="#stack">Stack</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+                <nav aria-label="Main navigation"><a href="#home">Home</a><a href="#stack">Stack</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
                 <a class="resume" target="_blank" rel="noopener" href="Vinith S _ Full Stack Developer.pdf"
                     aria-label="View résumé PDF in a new tab, updated December 2026"><strong>View résumé</strong><small>Updated December 2026</small></a>
                 <div class="appearance"><span>Appearance</span><button id="theme" aria-label="Switch to dark theme"><svg
@@ -32,14 +32,14 @@
                         </svg></button></div>
             </div>
         </div>
-    </header>
+    <div class="progress" aria-hidden="true"></div></header>
     <main id="main">
-        <section class="hero wrap" id="home">
-            <div class="eyebrow hello">Full stack developer · .NET + Angular</div>
+        <section class="hero" id="home">
+            <div class="wrap"><div class="eyebrow hello">Full stack developer · .NET + Angular</div>
             <h1>.NET at the core.<br><em>Angular on the screen.</em></h1>
             <div class="hero-body">
                 <div>
-                    <p class="hero-copy">I’m Vinith S, a full-stack developer with 3.6+ years of experience building
+                    <p class="hero-copy">I’m <strong>Vinith S</strong>, a full-stack developer with <strong>3.6+ years</strong> of experience building
                         insurance and banking applications with C#, Angular, and SQL. I’m looking for a .NET and Angular
                         role where I can work across the interface and the API.</p>
                     <div class="actions"><a class="button" href="#work">Explore my work <span aria-hidden="true"><svg
@@ -52,8 +52,10 @@
                                     <path d="M4 16 16 4M5 4h11v11" />
                                 </svg></span></a></div>
                 </div>
-                <aside class="hero-note"><span>Coimbatore, India</span><a
-                        href="https://www.linkedin.com/in/vinith-s-fullstack/">Find me on LinkedIn ↗</a></aside>
+                <aside class="hero-note">
+                    <span>Coimbatore, India</span>
+                    <span class="availability">Open to Work</span>
+                </aside></div>
             </div>
         </section>
         <section class="section stack wrap" id="stack">
@@ -69,7 +71,7 @@
                         data-stack="1">Angular</button><button aria-pressed="false" data-stack="2">SQL &amp; EF
                         Core</button><button aria-pressed="false" data-stack="3">API integrations</button><button
                         aria-pressed="false" data-stack="4">Testing &amp; delivery</button><button aria-pressed="false"
-                        data-stack="5">AI in devVault</button></div>
+                        data-stack="5">AI in DevVault</button></div>
                 <div class="stack-info" aria-live="polite">
                     <h3 id="stack-title">C# &amp; .NET</h3>
                     <p id="stack-text">Modular REST APIs for insurance quote workflows, Entity Framework APIs for
@@ -85,10 +87,15 @@
         <section class="section projects" id="work">
             <div class="wrap">
                 <div class="section-head">
-                    <h2>Selected projects</h2>
+                    <div><span class="eyebrow">Work</span><h2>Selected projects</h2></div>
+                    <div class="filters" role="group" aria-label="Filter projects">
+                        <button aria-pressed="true" data-filter="all">All</button>
+                        <button aria-pressed="false" data-filter="professional">Professional</button>
+                        <button aria-pressed="false" data-filter="personal">Personal</button>
+                    </div>
                 </div>
                 <div class="cards">
-                    <article class="case" id="lloyds">
+                    <article class="case" data-group="professional" id="lloyds">
                         <div class="kind">Enterprise · Insurance</div>
                         <h3>Lloyd’s Rater</h3>
                         <p>I helped modernize a commercial insurance rating application at Synergech, building Angular
@@ -97,7 +104,7 @@
                             data-case="lloyds" aria-label="Explore Lloyd’s Rater" aria-haspopup="dialog">Explore the
                             project <span aria-hidden="true">→</span></button>
                     </article>
-                    <article class="case" id="pnc">
+                    <article class="case" data-group="professional" id="pnc">
                         <div class="kind">Enterprise · Banking</div>
                         <h3>PNC Banking</h3>
                         <p>At Synergech, I contributed to the C# APIs and data access code behind a banking application.
@@ -106,15 +113,15 @@
                             data-case="pnc" aria-label="Explore PNC Banking" aria-haspopup="dialog">Explore the project
                             <span aria-hidden="true">→</span></button>
                     </article>
-                    <article class="case" id="devvault">
+                    <article class="case" data-group="personal" id="devvault">
                         <div class="kind">Personal · Developer tools</div>
                         <h3>DevVault</h3>
                         <p>I built DevVault to help developers turn Git diffs into AI-generated release notes and maintain a searchable history of their professional contributions.</p>
                         <div class="tags"><span>Angular</span><span>ASP.NET Core</span><span>Gemini AI</span><span>PostgreSQL</span></div><button
-                            data-case="devvault" aria-label="Explore devVault" aria-haspopup="dialog">Explore the
+                            data-case="devvault" aria-label="Explore DevVault" aria-haspopup="dialog">Explore the
                             project <span aria-hidden="true">→</span></button>
                     </article>
-                    <article class="case" id="docusense">
+                    <article class="case" data-group="personal" id="docusense">
                         <div class="kind">Personal · Document search</div>
                         <h3>DocuSense</h3>
                         <p>I built DocuSense so I could ask a question about a PDF and jump to the page that supports the answer.</p>
@@ -130,7 +137,7 @@
                 <p>I’m a full-stack developer from Coimbatore. I started at Orion Innovation, working on an enterprise
                     onboarding application, and later joined Synergech to contribute to insurance and banking products.
                 </p>
-                <p>My experience sits across the interface, the API, and the data. With devVault, I’ve also brought
+                <p>My experience sits across the interface, the API, and the data. With DevVault, I’ve also brought
                     those pieces together in a personal project, from authentication to an AI-powered feature.</p>
                 <p class="location">Based in Coimbatore. Building across the stack.</p>
             </div>
@@ -160,6 +167,7 @@
                         happy to connect.</p>
                 </div>
                 <div class="contact-links">
+                    <button id="copy" aria-live="polite">Copy email</button>
                     <a href="mailto:vinith1805@gmail.com" aria-label="Email Vinith" title="Email Vinith"><svg aria-hidden="true" width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3.5 6 8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
                     <a href="https://www.linkedin.com/in/vinith-s-fullstack/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><svg aria-hidden="true" width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M3 8h4v13H3zm2-6a2.3 2.3 0 1 1 0 4.6A2.3 2.3 0 0 1 5 2zm5 6h3.8v1.8c.7-1.2 2-2.1 3.8-2.1 3.4 0 4.4 2.2 4.4 5.5V21h-4v-7c0-1.6-.2-3-2-3s-2.1 1.5-2.1 3v7H10z"/></svg></a>
                     <a href="https://github.com/VINITH1805" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><svg aria-hidden="true" width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .8a11.3 11.3 0 0 0-3.58 22.02c.57.1.78-.25.78-.55v-2.1c-3.16.69-3.83-1.34-3.83-1.34-.52-1.32-1.26-1.67-1.26-1.67-1.03-.71.08-.7.08-.7 1.14.08 1.74 1.17 1.74 1.17 1.01 1.74 2.66 1.24 3.31.95.1-.74.4-1.24.72-1.53-2.52-.28-5.17-1.26-5.17-5.59 0-1.24.44-2.25 1.17-3.04-.11-.29-.5-1.44.12-3 0 0 .95-.3 3.11 1.16a10.8 10.8 0 0 1 5.66 0c2.16-1.46 3.1-1.16 3.1-1.16.62 1.56.23 2.71.12 3 .73.79 1.17 1.8 1.17 3.04 0 4.34-2.65 5.3-5.18 5.59.41.35.77 1.04.77 2.1v3.12c0 .3.21.66.79.55A11.3 11.3 0 0 0 12 .8z"/></svg></a>
@@ -170,9 +178,9 @@
     <footer class="wrap footer"><span>Vinith S. · .NET + Angular · Coimbatore</span><a href="#home">Back to the top
             ↑</a></footer>
 
-    <dialog class="case-dialog" id="case-lloyds" aria-labelledby="title-lloyds"><button class="close-case"
-            aria-label="Close project">×</button>
-        <div class="kind">Enterprise · Insurance</div>
+    <dialog class="case-dialog" id="case-lloyds" aria-labelledby="title-lloyds">
+        <div class="dialog-top"><div class="kind">Enterprise · Insurance</div><button class="close-case"
+            aria-label="Close project">×</button></div>
         <h2 id="title-lloyds">Lloyd’s Rater</h2>
         <p>As the sole developer on the rebuild, I took the application from the underwriting screens to the database. Before writing the replacement, I worked with a senior colleague to trace how a quote moved from a Bubble screen through Azure Logic Apps and into Airtable and PostgreSQL. That gave me a working reference for the calculations and for what an underwriter needed to see at each step.</p>
         <h3>My contribution</h3>
@@ -182,10 +190,11 @@
             <li>Kept each step tied to the same quote so an underwriter could reopen a saved record, revise the details and continue from there.</li>
         </ul>
         <div class="tags"><span>Angular</span><span>.NET Core</span><span>Azure SQL</span></div>
+    <div class="browse"><button data-move="-1">← Previous</button><span></span><button data-move="1">Next →</button></div>
     </dialog>
-    <dialog class="case-dialog" id="case-pnc" aria-labelledby="title-pnc"><button class="close-case"
-            aria-label="Close project">×</button>
-        <div class="kind">Enterprise · Banking</div>
+    <dialog class="case-dialog" id="case-pnc" aria-labelledby="title-pnc">
+        <div class="dialog-top"><div class="kind">Enterprise · Banking</div><button class="close-case"
+            aria-label="Close project">×</button></div>
         <h2 id="title-pnc">PNC Banking</h2>
         <p>The Documents module was part of PNC’s microservices architecture. Working on releases first gave me a practical understanding of how a change went from a developer’s commit to a running service.</p>
         <h3>My contribution</h3>
@@ -195,10 +204,11 @@
             <li>Wrote unit tests for API changes and reviewed SonarQube findings against the team’s quality checks before release.</li>
         </ul>
         <div class="tags"><span>C#</span><span>ASP.NET Core</span><span>EF Core</span></div>
+    <div class="browse"><button data-move="-1">← Previous</button><span></span><button data-move="1">Next →</button></div>
     </dialog>
-    <dialog class="case-dialog" id="case-devvault" aria-labelledby="title-devvault"><button class="close-case"
-            aria-label="Close project">×</button>
-        <div class="kind">Personal · Developer tools</div>
+    <dialog class="case-dialog" id="case-devvault" aria-labelledby="title-devvault">
+        <div class="dialog-top"><div class="kind">Personal · Developer tools</div><button class="close-case"
+            aria-label="Close project">×</button></div>
         <h2 id="title-devvault">DevVault</h2>
         <p>As developers, we spend hours building features and fixing bugs, yet recalling our contributions months later often means digging through commits and pull requests. I built DevVault to simplify release documentation and help developers keep track of their work over time.</p>
         <h3>How I built it</h3>
@@ -210,11 +220,11 @@
             <li>Refactored the frontend and backend architecture, added automated tests and deployed the Angular application on Netlify and the Dockerized .NET API on Render.</li>
         </ul>
         <div class="tags"><span>Angular</span><span>ASP.NET Core</span><span>Gemini AI</span><span>PostgreSQL</span><span>Docker</span></div><a class="project-link"
-            href="https://thedevvault.netlify.app/">Open devVault ↗</a>
+            href="https://thedevvault.netlify.app/">Open DevVault</a>
+    <div class="browse"><button data-move="-1">← Previous</button><span></span><button data-move="1">Next →</button></div>
     </dialog>
     <dialog class="case-dialog" id="case-docusense" aria-labelledby="title-docusense">
-        <button class="close-case" aria-label="Close project">×</button>
-        <div class="kind">Personal · Document search</div>
+        <div class="dialog-top"><div class="kind">Personal · Document search</div><button class="close-case" aria-label="Close project">×</button></div>
         <h2 id="title-docusense">DocuSense</h2>
         <p>When I look up a detail in a technical manual, I want to see where the answer came from.
             In DocuSense, I can upload a PDF, ask a question in my own words and open the passage behind the answer.</p>
@@ -225,7 +235,8 @@
             <li>Used pgvector to find passages relevant to a question within the selected PDF. Gemini uses those passages to draft an answer with a quote the reader can check.</li>
         </ul>
         <div class="tags"><span>Angular</span><span>ASP.NET Core</span><span>Python</span><span>Gemini</span><span>pgvector</span></div>
-        <a class="project-link" href="http://thedocusense.netlify.app/">Open DocuSense ↗</a>
+        <a class="project-link" href="https://thedocusense.netlify.app/">Open DocuSense</a>
+    <div class="browse"><button data-move="-1">← Previous</button><span></span><button data-move="1">Next →</button></div>
     </dialog>
     <script src="portfolio.js" defer></script>
 </body>
