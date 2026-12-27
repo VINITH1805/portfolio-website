@@ -285,6 +285,7 @@ dialog li::marker {color:var(--green)}
   .section,.contact {padding:42px 0}
   .section-head,.contact .wrap {display:block}
   .section-head {margin-bottom:23px}
+  .projects .filters {width:fit-content;max-width:100%;margin-top:20px}
   .section-head p {margin-top:12px;max-width:100%}
   .stack-layout {grid-template-columns:1fr;gap:25px}
   .stack .section-head h2 {font-size:35px}
